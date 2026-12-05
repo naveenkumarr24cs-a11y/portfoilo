@@ -24,6 +24,16 @@
 
   const FONT_PIXEL = '"GeistPixelSquare", "Courier New", ui-monospace, monospace';
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isLowEndDevice =
+    (typeof navigator !== 'undefined' &&
+      ((typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) ||
+       (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4))) ||
+    false;
+
+  function getAdaptiveDpr() {
+    const raw = window.devicePixelRatio || 1;
+    return Math.min(raw, isLowEndDevice ? 1.25 : 2);
+  }
 
   const imgs = {};
   const srcs = {
@@ -48,6 +58,7 @@
     isReadMode: document.body.classList.contains('is-read-mode'),
     lastTs: 0,
     // Hero Petting
+    heroInView: true,
     petTimer: 0,
     petBoost: 0,
     petSparks: [],
@@ -58,6 +69,8 @@
     aboutReactTimer: 0,
     aboutSparks: [],
     // Projects & Games Perched Animations
+    projInView: true,
+    gameInView: true,
     perchTimer: 0,
     projBoost: 0,
     gameBoost: 0,
@@ -68,26 +81,30 @@
     mouseY: -9999,
     bw: window.innerWidth,
     bh: window.innerHeight,
-    bdpr: Math.min(window.devicePixelRatio || 1, 2),
+    bdpr: getAdaptiveDpr(),
   };
 
-  // Observe About portrait visibility cleanly (matching Deepali's IntersectionObserver behavior)
-  if (aboutCanvas && 'IntersectionObserver' in window) {
-    state.aboutInView = false;
+  // Pause off-screen Read Mode canvases cleanly for low-end mobile devices
+  function watchVisibility(el, key, onEnter) {
+    if (!el || !('IntersectionObserver' in window)) return;
+    state[key] = false;
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const nowVisible = entry.isIntersecting;
-          if (nowVisible && !state.aboutInView) {
-            state.aboutReactTimer = 1.6;
-          }
-          state.aboutInView = nowVisible;
+          const nowVis = entry.isIntersecting;
+          if (nowVis && !state[key] && onEnter) onEnter();
+          state[key] = nowVis;
         });
       },
       { rootMargin: '160px' }
     );
-    obs.observe(aboutCanvas);
+    obs.observe(el);
   }
+
+  watchVisibility(heroCanvas, 'heroInView');
+  watchVisibility(aboutCanvas, 'aboutInView', () => { state.aboutReactTimer = 1.6; });
+  watchVisibility(projWorkCanvas, 'projInView');
+  watchVisibility(gamesPlayCanvas, 'gameInView');
 
   // 13 Naturalistic Monarch Orange & Blue Morpho PNG Butterflies roaming across all Read Mode pages
   const roamers = Array.from({ length: 13 }, (_, i) => ({
@@ -108,7 +125,7 @@
     if (!butterflyCanvas || !bCtx) return;
     state.bw = window.innerWidth;
     state.bh = window.innerHeight;
-    state.bdpr = Math.min(window.devicePixelRatio || 1, 2);
+    state.bdpr = getAdaptiveDpr();
     butterflyCanvas.width = Math.floor(state.bw * state.bdpr);
     butterflyCanvas.height = Math.floor(state.bh * state.bdpr);
     bCtx.setTransform(state.bdpr, 0, 0, state.bdpr, 0, 0);
@@ -407,8 +424,9 @@
     const fh = sheet.naturalHeight / 2;
     const flapSeq = [0, 1, 2, 1, 3, 1];
     const aboutRect = aboutCanvas ? aboutCanvas.getBoundingClientRect() : null;
+    const activeButterflyCount = (w < 640 || isLowEndDevice) ? Math.min(8, roamers.length) : roamers.length;
 
-    for (let i = 0; i < roamers.length; i++) {
+    for (let i = 0; i < activeButterflyCount; i++) {
       const bf = roamers[i];
       if (!reducedMotion) {
         bf.phase += dt * 1.4;
@@ -474,18 +492,22 @@
     }
   }
 
-  function renderAll(dt) {
+  function renderAll(dt, forceAll = false) {
     if (!reducedMotion) state.perchTimer += dt;
     if (state.projBoost > 0) state.projBoost = Math.max(0, state.projBoost - dt);
     if (state.gameBoost > 0) state.gameBoost = Math.max(0, state.gameBoost - dt);
 
     if (state.active) {
-      drawHeroPet(dt);
-      drawAboutPortrait(dt);
+      if (forceAll || state.heroInView) drawHeroPet(dt);
+      if (forceAll || state.aboutInView || state.aboutHover || state.aboutReactTimer > 0) drawAboutPortrait(dt);
     }
     if (state.isReadMode) {
-      drawPerchScene(pwCtx, projWorkCanvas, imgs.laptopSheet, state.projSparks, dt, [0, 1, 1, 2, 1, 3, 2, 0], 1.55, false);
-      drawPerchScene(gpCtx, gamesPlayCanvas, imgs.gamingSheet, state.gameSparks, dt, [0, 1, 1, 2, 3, 1, 0, 1], 1.85, true);
+      if (forceAll || state.projInView) {
+        drawPerchScene(pwCtx, projWorkCanvas, imgs.laptopSheet, state.projSparks, dt, [0, 1, 1, 2, 1, 3, 2, 0], 1.55, false);
+      }
+      if (forceAll || state.gameInView) {
+        drawPerchScene(gpCtx, gamesPlayCanvas, imgs.gamingSheet, state.gameSparks, dt, [0, 1, 1, 2, 3, 1, 0, 1], 1.85, true);
+      }
       drawReadButterflies(dt);
     }
   }
@@ -507,7 +529,7 @@
       } else if (bCtx && butterflyCanvas) {
         bCtx.clearRect(0, 0, state.bw, state.bh);
       }
-      renderAll(0.016);
+      renderAll(0.016, true);
     },
     triggerProjectSpark: () => {
       state.projBoost = 1.4;
@@ -568,8 +590,9 @@
   }
 
   if (reducedMotion) {
-    renderAll(0.016);
+    renderAll(0.016, true);
   } else {
+    renderAll(0.016, true);
     requestAnimationFrame(loop);
   }
 })();

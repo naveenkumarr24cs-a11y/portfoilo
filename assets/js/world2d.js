@@ -20,6 +20,11 @@
   if (!ctx) return;
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isLowEndDevice =
+    (typeof navigator !== 'undefined' &&
+      ((typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) ||
+       (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4))) ||
+    false;
   const FONT_PIXEL = '"GeistPixelSquare", "Courier New", ui-monospace, monospace';
 
   // Tunable locomotion, camera, and companion follow parameters (px, px/s, px/s^2)
@@ -235,13 +240,19 @@
     return state.width < 780 ? 0.44 : 0.64;
   }
 
+  function getAdaptiveDpr() {
+    const rawDpr = window.devicePixelRatio || 1;
+    const cap = isLowEndDevice ? 1.25 : 2;
+    return Math.min(rawDpr, cap);
+  }
+
   function updateDimensions() {
     const isRot = document.documentElement.classList.contains('is-mobile-world-landscape') && state.mode === 'world';
     const w = canvas.clientWidth || (isRot ? window.innerHeight : window.innerWidth);
     const h = canvas.clientHeight || (isRot ? window.innerWidth : window.innerHeight);
     state.width = Math.max(280, Math.round(w));
     state.height = Math.max(240, Math.round(h));
-    state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    state.dpr = getAdaptiveDpr();
     canvas.width = Math.floor(state.width * state.dpr);
     canvas.height = Math.floor(state.height * state.dpr);
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
@@ -593,9 +604,9 @@
     const h = state.height;
     let ledgeH;
     if (h < 500) {
-      ledgeH = Math.max(106, Math.round(h * 0.34));
+      ledgeH = Math.max(96, Math.round(h * 0.32));
     } else if (state.mode === 'picker' && state.width < 780) {
-      ledgeH = Math.max(175, Math.min(230, Math.round(h * 0.27)));
+      ledgeH = Math.max(132, Math.min(200, Math.round(h * 0.235)));
     } else {
       ledgeH = Math.max(200, Math.min(280, Math.round(h * 0.31)));
     }
@@ -627,7 +638,7 @@
   function getSpriteHeights() {
     const compactLandscape = state.height < 500;
     const travH = compactLandscape
-      ? Math.max(76, Math.round(state.height * 0.24))
+      ? Math.max(68, Math.min(108, Math.round(state.height * 0.235)))
       : Math.max(118, Math.min(168, Math.round(state.height * 0.185)));
     const compH = Math.round(travH * 0.46);
     return { compactLandscape, travH, compH };
@@ -1075,9 +1086,11 @@
   function getPickerSceneState(w, h, now) {
     // Calm unhurried full-screen meadow walk (~86 px/s -> turn -> walk backward) with continuous 60fps skeletal walk + U-turn!
     const t = state.pickerPlayTime;
-    const leftX = Math.max(96, w * 0.12);
-    const rightX = Math.min(w - 96, w * 0.88);
-    const span = Math.max(120, rightX - leftX);
+    const sidePad = w < 500 ? Math.max(74, Math.round(w * 0.20)) : Math.max(96, w * 0.12);
+    const leftX = sidePad;
+    const rightX = Math.max(leftX + 80, w - sidePad);
+    const span = Math.max(80, rightX - leftX);
+    const trailGap = Math.min(70, Math.round(w * 0.145));
     const legDur = Math.max(4.6, span / 86);
     const pauseDur = 1.6;
     const halfCycle = legDur + pauseDur;
@@ -1109,7 +1122,7 @@
     let heroWalkBlend = 0;
     const heroScaleY = 1 + Math.sin(now * 0.0028) * 0.011;
 
-    let catX = leftX - 64;
+    let catX = leftX - trailGap;
     let catFacing = 1;
     let catFrame = 0;
     let catLeapY = 0;
@@ -1138,7 +1151,7 @@
         heroFrame = walkSeq[Math.floor(dist / travStepPx) % walkSeq.length];
       }
       catFacing = 1;
-      catX = heroX - Math.min(70, w * 0.14) + Math.sin(t * 1.7) * 5;
+      catX = heroX - trailGap + Math.sin(t * 1.7) * 5;
       catIsSitting = heroWalkBlend < 0.12;
       catWalkBlend = heroWalkBlend;
       catTrotPhase = (dist / 24) * Math.PI;
@@ -1157,7 +1170,7 @@
       heroX = rightX;
       heroFacing = p < 1.15 ? 1 : -1;
       catFacing = p < 1.05 ? 1 : -1;
-      catX = p < 1.15 ? rightX - Math.min(70, w * 0.14) : rightX + Math.min(70, w * 0.14);
+      catX = p < 1.15 ? rightX - trailGap : rightX + trailGap;
       catIsSitting = true;
       orbitWonder = p < 1.1;
     } else if (cyc < halfCycle + legDur) {
@@ -1172,7 +1185,7 @@
         heroFrame = walkSeq[Math.floor(dist / travStepPx) % walkSeq.length];
       }
       catFacing = -1;
-      catX = heroX + Math.min(70, w * 0.14) - Math.sin(t * 1.7) * 5;
+      catX = heroX + trailGap - Math.sin(t * 1.7) * 5;
       catIsSitting = heroWalkBlend < 0.12;
       catWalkBlend = heroWalkBlend;
       catTrotPhase = (dist / 24) * Math.PI;
@@ -1191,7 +1204,7 @@
       heroX = leftX;
       heroFacing = p < 1.15 ? -1 : 1;
       catFacing = p < 1.05 ? -1 : 1;
-      catX = p < 1.15 ? leftX + Math.min(70, w * 0.14) : leftX - Math.min(70, w * 0.14);
+      catX = p < 1.15 ? leftX + trailGap : leftX - trailGap;
       if (p >= 0.30 && p < 1.05) {
         const lp = (p - 0.30) / 0.75;
         catLeapY = Math.sin(lp * Math.PI) * 40;
@@ -1503,8 +1516,9 @@
       ctx.restore();
     }
 
-    // 5. Atmospheric Spores / Pollen Bokeh
-    for (let i = 0; i < spores.length; i++) {
+    // 5. Atmospheric Spores / Pollen Bokeh (reduced density on low-end mobile devices)
+    const sporeStep = isLowEndDevice ? 2 : 1;
+    for (let i = 0; i < spores.length; i += sporeStep) {
       const s = spores[i];
       const sx = ((s.x + Math.sin(s.phase) * s.driftAmp) * w + w) % w;
       const sy = s.y * h;
@@ -1564,9 +1578,9 @@
     if (isPicker) {
       let pickerTravH;
       if (h < 500) {
-        pickerTravH = Math.max(88, Math.round(h * 0.26));
+        pickerTravH = Math.max(70, Math.round(h * 0.245));
       } else if (w < 780) {
-        pickerTravH = Math.max(98, Math.min(126, Math.round(h * 0.16)));
+        pickerTravH = Math.max(82, Math.min(126, Math.round(Math.min(h * 0.16, w * 0.28))));
       } else {
         pickerTravH = Math.max(150, Math.min(208, Math.round(h * 0.225)));
       }
@@ -1757,7 +1771,7 @@
         ctx.save();
         ctx.translate(bScreenX, Math.round(by));
         ctx.rotate(Math.atan2(vy, vx) + Math.PI / 2);
-        if (isNight) {
+        if (isNight && !isLowEndDevice) {
           ctx.shadowColor = 'rgba(242, 212, 118, 0.65)';
           ctx.shadowBlur = 10;
         }
