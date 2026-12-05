@@ -289,16 +289,24 @@
 
     if (foundIdx !== null) {
       const target = ZONES[foundIdx];
-      if (target.unlocked && state.activeZoneIdx !== foundIdx) {
-        state.activeZoneIdx = foundIdx;
-        emitZoneEvent('lana:zone-change', { index: foundIdx, zone: target });
-      } else if (!target.unlocked) {
+      if (!target.unlocked) {
         if (shrinePromptEl) {
           shrinePromptEl.hidden = false;
           shrinePromptEl.textContent = `Press [E] or tap "Companion" to visit ${target.label}`;
         }
         if (commandBtn) {
           commandBtn.classList.add('is-pulsing');
+          commandBtn.textContent = `Companion (${target.label})`;
+        }
+        return;
+      }
+      if (state.activeZoneIdx !== foundIdx) {
+        if (shrinePromptEl) {
+          shrinePromptEl.hidden = false;
+          shrinePromptEl.textContent = `Press [E] or tap "Companion" to view ${target.label}`;
+        }
+        if (commandBtn) {
+          commandBtn.classList.remove('is-pulsing');
           commandBtn.textContent = `Companion (${target.label})`;
         }
         return;
@@ -513,7 +521,8 @@
     }
     for (let i = 1; i < ZONES.length; i++) {
       const z = ZONES[i];
-      if (Math.abs(clickWorldX - (z.runeX - 60)) <= 190) {
+      const houseGroundY = getGroundYAtWorldX(z.runeX, 1.0);
+      if (Math.abs(clickWorldX - z.runeX) <= 135 && clickScreenY <= houseGroundY + 12) {
         walkToZone(i, true);
         emitZoneEvent('lana:player-move');
         return;
@@ -523,10 +532,30 @@
     emitZoneEvent('lana:player-move');
   });
 
+  function suppressTouchSelection(el) {
+    if (!el) return;
+    const prevent = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener('contextmenu', prevent);
+    el.addEventListener('selectstart', prevent);
+  }
+
+  function clearActiveTextSelection() {
+    if (window.getSelection) {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && sel.removeAllRanges) {
+        sel.removeAllRanges();
+      }
+    }
+  }
+
   function bindHoldButton(btn, dir) {
     if (!btn) return;
+    suppressTouchSelection(btn);
     const start = (e) => {
-      e.preventDefault();
+      if (e && e.cancelable) e.preventDefault();
+      clearActiveTextSelection();
       state.autoWalkTargetX = null;
       state.wheelTargetX = null;
       state.holdDir = dir;
@@ -535,6 +564,9 @@
     const end = () => {
       if (state.holdDir === dir) state.holdDir = 0;
     };
+    btn.addEventListener('touchstart', start, { passive: false });
+    window.addEventListener('touchend', end);
+    window.addEventListener('touchcancel', end);
     btn.addEventListener('pointerdown', start);
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
@@ -543,8 +575,15 @@
   bindHoldButton(walkLeftBtn, -1);
   bindHoldButton(walkRightBtn, 1);
 
+  suppressTouchSelection(canvas);
+  suppressTouchSelection(document.getElementById('worldGameHud'));
+  suppressTouchSelection(document.getElementById('soundBtn'));
+  suppressTouchSelection(document.querySelector('.world-topbar'));
+
   if (commandBtn) {
+    suppressTouchSelection(commandBtn);
     commandBtn.addEventListener('click', () => {
+      clearActiveTextSelection();
       startCompanionUnlock(state.nearbyZoneIdx);
       if (reducedMotion) renderFrame();
     });

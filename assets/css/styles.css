@@ -254,6 +254,15 @@ body.is-read-mode .site-footer {
 body.is-world-mode {
   background: var(--world-sky);
   overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.is-world-mode .zone-drawer-scroll {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 body.is-world-mode .mode-picker-screen,
@@ -290,6 +299,10 @@ body.is-world-mode .zone-panel.is-active-zone {
   height: 100%;
   display: block;
   pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .world-dusk-veil {
@@ -1505,6 +1518,19 @@ body.is-read-mode .read-butterfly-canvas {
   align-items: flex-end;
   gap: 8px;
   max-width: calc(100vw - 74px);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.world-game-hud *,
+.world-sound-btn,
+.world-topbar,
+.world-topbar * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .shrine-prompt {
@@ -1532,6 +1558,16 @@ body.is-read-mode .read-butterfly-canvas {
 .hud-cmd-btn {
   padding: 7px 11px;
   font-size: 13px;
+}
+
+.hud-walk-btn {
+  touch-action: none;
+}
+
+.hud-cmd-btn,
+.cp-dot,
+.world-sound-btn {
+  touch-action: manipulation;
 }
 
 .hud-cmd-btn.is-pulsing {
