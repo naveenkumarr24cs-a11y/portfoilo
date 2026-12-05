@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naveen Kumar — Software Engineer (AI, Full-Stack &amp; Game Dev)</title>
+  <meta name="description" content="Interactive 2D exploration &amp; clean editorial portfolio of Naveen Kumar, B.E. CSE student at PSNA College of Engineering and Technology. Building AI applications, India mobile platforms, and 2D/3D browser and Unreal Engine games."/>
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png"/>
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"/>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/GeistPixel-Square.woff2" crossorigin/>
+  <link rel="preload" as="image" href="assets/images/fg_cliff_ledge.png"/>
+  <link rel="preload" as="image" href="assets/images/traveler_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/companion_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/lana_home.png"/>
+  <link rel="preload" as="image" href="assets/images/butterfly_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/clouds_parallax.png"/>
+  <link rel="preload" as="image" href="assets/images/hero_petting_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/about_meadow_bg.png"/>
+  <link rel="preload" as="image" href="assets/images/about_boy_speak_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/boy_laptop_cat_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/boy_gaming_cat_sheet.png"/>
+  <link rel="preload" as="image" href="assets/images/contact_shelf.png"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Naveen Kumar",
+    "jobTitle": "Software Engineer",
+    "email": "mailto:naveenkumarnaveenkumar5277@gmail.com",
+    "telephone": "+91 8838303331",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dindigul",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "PSNA College of Engineering and Technology"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/naveenkumarr24cs/",
+      "https://github.com/naveenkumarr24cs-a11y"
+    ]
+  }
+  </script>
+</head>
+<body class="is-picker-mode">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Fixed 2D Painterly Parallax World Canvas (Zero SVG) -->
+  <div class="world-stage" aria-hidden="true">
+    <canvas id="lanaWorldCanvas" class="world-canvas"></canvas>
+    <div id="worldDuskVeil" class="world-dusk-veil"></div>
+  </div>
+
+  <!-- ================================================================
+       LANDING MODE PICKER (matches pin.it/4741iBS5d initial screen)
+       ================================================================ -->
+  <section id="modePickerScreen" class="mode-picker-screen" aria-label="Choose Portfolio Experience">
+    <div class="picker-inner">
+      <p class="picker-eyebrow">Naveen Kumar &middot; Software Engineer</p>
+      <h1 class="picker-heading">Hello, explorer!<br/>Pick your path into my world.</h1>
+
+      <div class="picker-grid">
+        <button type="button" id="pickReadBtn" class="pick-card">
+          <div class="pick-card-title">
+            <img src="assets/images/icon_book.png" alt="" width="24" height="24"/>
+            <span>Read mode</span>
+          </div>
+          <p class="pick-card-desc">A clean, focused portfolio with all 15 GitHub builds, skills, activities, and resume.</p>
+        </button>
+
+        <button type="button" id="pickWorldBtn" class="pick-card">
+          <div class="pick-card-title">
+            <img src="assets/images/icon_world.png" alt="" width="24" height="24"/>
+            <span>World mode</span>
+          </div>
+          <p class="pick-card-desc">A playful, illustrated 2D walk through coastal village houses, companion moments, and storybook chapters.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       READ MODE TOPBAR (clean sky-wash transparent header)
+       ================================================================ -->
+  <header class="site-header read-header">
+    <nav class="lp-bar" aria-label="Main navigation">
+      <a href="#top" class="lp-logo brand-picker-btn" title="Back to mode picker">naveenkumar.dev</a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+
+      <ul class="lp-nav" id="navMenu">
+        <li><a href="#about" class="nav-link" data-zone-idx="1">About</a></li>
+        <li><a href="#projects" class="nav-link" data-zone-idx="3">Projects</a></li>
+        <li><a href="#games" class="nav-link" data-zone-idx="3">Games</a></li>
+        <li><a href="#skills" class="nav-link" data-zone-idx="2">Skills</a></li>
+        <li><a href="#competitions" class="nav-link" data-zone-idx="4">Competitions</a></li>
+        <li><a href="#contact" class="nav-link" data-zone-idx="5">Contact</a></li>
+        <li><a href="Naveen_Kumar_Resume_V27.pdf" class="nav-resume-link" download>Resume &#8599;</a></li>
+        <li>
+          <button type="button" id="modeToggleBtn" class="plate plate-sm mode-toggle-btn" title="Switch to playable 2D World mode">
+            World mode
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================================================================
+       WORLD MODE TOPBAR (in-game crisp white .plate bar + Day/Night)
+       ================================================================ -->
+  <header class="world-topbar" aria-label="Game World Controls">
+    <button type="button" id="worldBrandBtn" class="world-logo" title="Back to mode picker">naveenkumar.dev</button>
+
+    <div class="world-topbar-actions">
+      <button type="button" id="worldToReadBtn" class="plate world-mode-switch">Read mode</button>
+      <button type="button" id="themeBtn" class="plate world-icon-btn" aria-label="Switch day and night theme" title="Switch day and night">
+        <img id="themeBtnIcon" src="assets/images/icon_moon.png" alt="" width="18" height="18"/>
+      </button>
+    </div>
+  </header>
+
+  <!-- World Entry Speech Bubble (warm parchment prompt on Origin Cliff) -->
+  <aside id="worldWelcomeBubble" class="world-welcome-bubble" aria-label="Trail Guide">
+    <p>Start beside your coastal stilt home, walk the trail with <kbd>A</kbd>/<kbd>D</kbd> or <kbd>&larr;</kbd>/<kbd>&rarr;</kbd>, press <kbd>E</kbd> to send your companion onto any village house porch, or click a signpost.</p>
+    <div class="welcome-actions">
+      <button type="button" id="startJourneyBtn" class="plate plate-sm">Start Walking &rarr;</button>
+      <button type="button" id="dismissWelcomeBtn" class="plate plate-sm">Dismiss</button>
+    </div>
+  </aside>
+
+  <main id="mainContent" class="page-shell">
+
+    <!-- ================================================================
+         1. HERO SECTION (Deepali sky-to-white parallax clouds + Petting duo)
+         ================================================================ -->
+    <section id="hero" class="lp-hero zone-panel is-active-zone" data-zone-idx="0" aria-label="Introduction">
+      <div class="hero-clouds hero-clouds--back" aria-hidden="true"></div>
+      <div class="hero-clouds hero-clouds--front" aria-hidden="true"></div>
+      <div class="lp-hero-inner">
+        <div class="lp-hero-copy">
+          <h1 class="hero-name">Hello, I&rsquo;m<br/>Naveen Kumar</h1>
+          <p class="lp-hero-sub">
+            <span class="hero-sub-lead">Turning Complex Ideas Into Meaningful Technology.</span>
+            I engineer intelligent software, interactive 2D/3D experiences, and scalable web and mobile applications. From building browser-based game engines to developing AI-powered platforms, I combine creativity, problem-solving, and engineering to turn ambitious ideas into real-world solutions.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="lp-btn">About Me</a>
+            <a href="#projects" id="viewWorkBtn" class="lp-btn">View my Work</a>
+            <a href="Naveen_Kumar_Resume_V27.pdf" class="lp-btn" download>Download Resume</a>
+            <button type="button" id="enterWorldFromHeroBtn" class="lp-btn">Play 2D World</button>
+          </div>
+        </div>
+
+        <div class="lp-hero-art">
+          <canvas id="heroPetCanvas" class="hero-pet-canvas" width="520" height="410" role="img" aria-label="Animated boy explorer gently petting his black cat companion" title="Click to pet companion"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. ABOUT ME SECTION (Zone 1: Framed Coastal Art + Bio + Activities)
+         ================================================================ -->
+    <section id="about" class="section-block lp-sec zone-panel" data-zone-idx="1" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">A Little About Me</div>
+              <h2 id="aboutTitle" class="section-title">Building From First Principles</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="about-editorial-grid">
+            <figure class="lp-card about-scene-frame" id="aboutInteractiveCard">
+              <canvas id="aboutPortraitCanvas" class="about-portrait-canvas" width="640" height="468" role="img" aria-label="Interactive speaking and winking portrait illustration of boy explorer in a sunlit coastal meadow" title="Hover or click to speak &amp; wave"></canvas>
+            </figure>
+
+            <div class="about-prose-col">
+              <p class="about-prose">
+                I&rsquo;m a Computer Science undergraduate passionate about building meaningful technology. I enjoy developing AI-powered applications, interactive 2D/3D experiences, and web and mobile solutions. I love exploring new technologies, solving real-world problems, and turning creative ideas into functional products.
+              </p>
+
+              <div class="activities-block">
+                <h3 class="activities-heading">Activities</h3>
+                <ul class="activities-list">
+                  <li>Practicing DSA problems and competitive coding basics</li>
+                  <li>Continuous self-learning in software tools and development</li>
+                  <li>Game development</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <ul class="timeline-list" aria-label="Education and Certifications">
+            <li class="lp-card timeline-card">
+              <h3>B.E. Computer Science &amp; Engineering</h3>
+              <p>PSNA College of Engineering and Technology, Dindigul</p>
+              <span class="timeline-meta">2024 &ndash; 2028 &middot; CGPA: 7.62</span>
+            </li>
+            <li class="lp-card timeline-card">
+              <h3>Higher Secondary Certificate (Class XII)</h3>
+              <p>Devangar Higher Secondary School</p>
+              <span class="timeline-meta">2024</span>
+            </li>
+            <li class="lp-card timeline-card">
+              <h3>Secondary School Leaving Certificate (Class X)</h3>
+              <p>Devangar Higher Secondary School</p>
+              <span class="timeline-meta">2022</span>
+            </li>
+            <li class="lp-card timeline-card is-cert">
+              <h3>Oracle Java SE Foundations Certified</h3>
+              <p>Oracle Corporation (2024) &mdash; OOP architecture, exception handling, data structures, and multi-threading algorithms.</p>
+            </li>
+            <li class="lp-card timeline-card is-cert">
+              <h3>MongoDB for Developers &mdash; AI Agents &amp; RAG</h3>
+              <p>MongoDB University &mdash; MongoDB fundamentals, CRUD operations, Vector Search indexing, autonomous AI Agents, and RAG pipelines.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. PROJECTS SECTION (Zone 3: Deepali Colleagues Style Carousel + Boy at Laptop & Cat)
+         ================================================================ -->
+    <section id="projects" class="section-block lp-sec zone-panel" data-zone-idx="3" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="world-zone3-tabs" role="tablist" aria-label="Observatory Chapters">
+            <button type="button" class="plate plate-sm is-active world-subtab" data-world-sub="projects" role="tab" aria-selected="true">Software &amp; AI Projects (7)</button>
+            <button type="button" class="plate plate-sm world-subtab" data-world-sub="games" role="tab" aria-selected="false">Interactive Games (7)</button>
+          </div>
+
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">Selected Engineering &amp; AI Builds</div>
+              <h2 id="projectsTitle" class="section-title">Projects</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-tabs" role="group" aria-label="Filter projects by category">
+              <button type="button" class="lp-btn filter-btn is-active" data-filter="all" aria-pressed="true">All (7)</button>
+              <button type="button" class="lp-btn filter-btn" data-filter="ai" aria-pressed="false">AI &amp; 3D Studio</button>
+              <button type="button" class="lp-btn filter-btn" data-filter="mobile" aria-pressed="false">Mobile &amp; Web</button>
+            </div>
+            <div id="visibleRepoCount" class="repo-count-pill">Showing 7 of 7 projects</div>
+          </div>
+
+          <div class="projects-carousel-stage">
+            <canvas id="projectsWorkCanvas" class="lp-percher lp-percher--projects" width="380" height="460" role="img" aria-label="Animated boy explorer coding on a laptop with black cat companion"></canvas>
+            <div class="projects-grid lp-carousel-track" id="projectsCarouselTrack" tabindex="0" aria-label="Software and AI projects carousel">
+
+            <!-- 1. TEXT2GAME-STUDIO -->
+            <article id="proj-text2game" class="lp-card project-card editorial-slide-card" data-category="ai">
+              <div class="project-body">
+                <h3 class="project-title">Text2Game Studio</h3>
+                <p class="card-role-sub">AI &middot; 3D Creation Engine &middot; React 18 / Three.js / Vite 6</p>
+                <p class="project-desc">Browser-based 3D game creation engine where Neural Architect AI converts prompts and local GLTF/GLB assets into live playable 3D worlds with auto rigging and Procedural IK.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/TEXT2GAME-STUDIO" target="_blank" rel="noopener" class="editorial-card-link">GitHub: TEXT2GAME-STUDIO &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. VisuAIze- -->
+            <article id="proj-visuaize" class="lp-card project-card editorial-slide-card" data-category="ai">
+              <div class="project-body">
+                <h3 class="project-title">VisuAIze &mdash; AI Visual Studio</h3>
+                <p class="card-role-sub">AI Video Generator &middot; Python / Flask / Groq Llama 3.3</p>
+                <p class="project-desc">Converts any topic into structured MP4 tutorial videos via Intent and 3-arc Pedagogy engines, dual Teacher/Student gTTS narration, 7 Pillow styles, MoviePy assembly, and Groq/Ollama pipelines.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/VisuAIze-" target="_blank" rel="noopener" class="editorial-card-link">GitHub: VisuAIze- &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. PayanMitra-APP -->
+            <article id="proj-payanmitra" class="lp-card project-card editorial-slide-card" data-category="mobile ai">
+              <div class="project-body">
+                <h3 class="project-title">PayanMitra Bus Companion</h3>
+                <p class="card-role-sub">Android Mobility &middot; Kotlin / Jetpack Compose / Firebase</p>
+                <p class="project-desc">All-India transit platform featuring GPS auto-detection, live Google Maps tracking, trilingual EN/HI/TA UI, offline local route cache (TNSTC, KSRTC, MSRTC), ZXing QR scanning, and transit assistant.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/PayanMitra-APP" target="_blank" rel="noopener" class="editorial-card-link">GitHub: PayanMitra-APP &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. KrishiMitra-APP -->
+            <article id="proj-krishimitra" class="lp-card project-card editorial-slide-card" data-category="mobile ai">
+              <div class="project-body">
+                <h3 class="project-title">KrishiMitra AI Farm App</h3>
+                <p class="card-role-sub">AgriTech &middot; React Native / Zustand / Agmarknet API</p>
+                <p class="project-desc">Empowers Indian farmers with real-time Agmarknet mandi crop prices, government scheme eligibility matching, PMFBY insurance calculator, and 7-day OpenWeather farming advisories across 23 languages.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/KrishiMitra-APP" target="_blank" rel="noopener" class="editorial-card-link">GitHub: KrishiMitra-APP &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. learn-app -->
+            <article id="proj-learnapp" class="lp-card project-card editorial-slide-card" data-category="ai mobile">
+              <div class="project-body">
+                <h3 class="project-title">Smart Education (EduBot)</h3>
+                <p class="card-role-sub">EdTech &middot; Next.js / FastAPI / Bilingual EN &amp; TA</p>
+                <p class="project-desc">Class 1&ndash;12 adaptive learning companion featuring step-by-step doubt solving, smart study planner, exam generator, Socratic tutor, learning-disability adaptations, and English/Tamil explanations.</p>
+                <div class="project-actions">
+                  <a href="https://learn-app-nu.vercel.app" target="_blank" rel="noopener" class="editorial-card-link">Open Live App &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/learn-app" target="_blank" rel="noopener" class="editorial-card-link">GitHub: learn-app &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. animation (MotionHub) -->
+            <article id="proj-motionhub" class="lp-card project-card editorial-slide-card" data-category="ai">
+              <div class="project-body">
+                <h3 class="project-title">MotionHub 3D Retargeting</h3>
+                <p class="card-role-sub">3D Rigging &middot; TypeScript / React 19 / Three.js</p>
+                <p class="project-desc">Real-time WebGL 3D character animation retargeting workspace built with Three.js and three-stdlib for importing GLTF/FBX skeletons, inspecting bone hierarchies, previewing clips, and exporting GLB/OBJ.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/animation" target="_blank" rel="noopener" class="editorial-card-link">GitHub: animation &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. tn-bus-tracker & Profile README -->
+            <article id="proj-tnbus" class="lp-card project-card editorial-slide-card" data-category="mobile">
+              <div class="project-body">
+                <h3 class="project-title">Smart TN Bus &amp; Profile Repo</h3>
+                <p class="card-role-sub">Web Mapping &middot; HTML5 / CSS3 / Leaflet.js</p>
+                <p class="project-desc">Mobile-first web prototype for Tamil Nadu bus route tracking integrated with Leaflet 1.9.4 maps alongside my main GitHub profile showcase repository highlighting live builds and developer metrics.</p>
+                <div class="project-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/tn-bus-tracker" target="_blank" rel="noopener" class="editorial-card-link">tn-bus-tracker &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/naveenkumarr24cs-a11y" target="_blank" rel="noopener" class="editorial-card-link">Profile Repo &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            </div>
+
+            <div class="carousel-pager" id="projectsPager" aria-label="Projects carousel navigation">
+              <button type="button" id="projPrevBtn" class="pager-circle-btn" aria-label="Previous projects">&larr;</button>
+              <span id="projPageCounter" class="pager-counter" aria-live="polite">1 / 3</span>
+              <button type="button" id="projNextBtn" class="pager-circle-btn" aria-label="Next projects">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3B. INTERACTIVE GAMES SECTION (Deepali "Notes on design" Style + Boy Gaming & Cat)
+         ================================================================ -->
+    <section id="games" class="section-block lp-sec zone-panel" data-zone-idx="3" aria-labelledby="gamesTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="world-zone3-tabs" role="tablist" aria-label="Observatory Chapters">
+            <button type="button" class="plate plate-sm world-subtab" data-world-sub="projects" role="tab" aria-selected="false">Software &amp; AI Projects (7)</button>
+            <button type="button" class="plate plate-sm is-active world-subtab" data-world-sub="games" role="tab" aria-selected="true">Interactive Games (7)</button>
+          </div>
+
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">Playable Worlds &amp; Engines</div>
+              <h2 id="gamesTitle" class="section-title">Interactive Games</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="games-carousel-stage">
+            <canvas id="gamesPlayCanvas" class="lp-percher lp-percher--games" width="380" height="460" role="img" aria-label="Animated boy explorer playing a game controller with black cat companion"></canvas>
+            <div class="games-grid lp-carousel-track" id="gamesCarouselTrack" tabindex="0" aria-label="Interactive games carousel">
+
+            <!-- 1. Knight Fight -->
+            <article id="game-knight" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">Knight Fight &mdash; P2P 2D Fighter</h3>
+                <p class="note-desc">From-scratch HTML5 Canvas 2D fighting game featuring peer-to-peer online matchmaking, frame prediction &amp; resync, 30+ knight sprite animations, 15 parallax stages, Node.js ws signaling, and CPU AI mode.</p>
+                <div class="note-actions">
+                  <a href="https://knightgame26.netlify.app" target="_blank" rel="noopener" class="editorial-card-link">Play Live &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/2D-FIGHT-GAME1" target="_blank" rel="noopener" class="editorial-card-link">2D-FIGHT-GAME1 &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/2D-FIGHT-GAME" target="_blank" rel="noopener" class="editorial-card-link">Mirror Repo &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. FIFA 26 -->
+            <article id="game-fifa" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">FIFA 26 &mdash; 3D Football Sim</h3>
+                <p class="note-desc">Interactive Three.js WebGL stadium simulator with 3D ball physics, 7 international clubs, FPS camera, broadcast HUD, penalty shootouts, particle snow/rain weather physics, and auto PC/touch controls.</p>
+                <div class="note-actions">
+                  <a href="https://fifa26-game.netlify.app" target="_blank" rel="noopener" class="editorial-card-link">Play Live &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/FIFA-SOCCER-GAME-" target="_blank" rel="noopener" class="editorial-card-link">GitHub: FIFA-SOCCER-GAME- &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Dino Dash 3D -->
+            <article id="game-dino" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">Dino Dash 3D</h3>
+                <p class="note-desc">Prehistoric 3D survival runner built with Three.js r128, animated GLB models via SkeletonUtils, 3 biome levels (Plains, Volcanic Badlands, Ruins at Night), procedural Web Audio SFX, and dual PC/touch controls.</p>
+                <div class="note-actions">
+                  <a href="https://dino2game.netlify.app" target="_blank" rel="noopener" class="editorial-card-link">Play Live &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/DINOGAME" target="_blank" rel="noopener" class="editorial-card-link">GitHub: DINOGAME &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Squirrel Runner -->
+            <article id="game-squirrel" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">Squirrel Runner &mdash; 2D Arcade</h3>
+                <p class="note-desc">Pure HTML5 Canvas 2D endless runner with squash-and-stretch double-jump physics, synthesized Web Audio effects, Bee/Frog/Opossum AI, cycling twilight/winter stages, and localStorage hat shop.</p>
+                <div class="note-actions">
+                  <a href="https://squirrel26game.netlify.app" target="_blank" rel="noopener" class="editorial-card-link">Play Live &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/SQUIRREL-GAME" target="_blank" rel="noopener" class="editorial-card-link">GitHub: SQUIRREL-GAME &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Navi Games Portal -->
+            <article id="game-navigames" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">Navi Games Universe Portal</h3>
+                <p class="note-desc">Cinematic game portfolio web portal uniting 5 seamless preloaded video chapters with synced audio and interactive portal cards launching Knight Fight, Squirrel Runner, FIFA 26, and Dino Dash.</p>
+                <div class="note-actions">
+                  <a href="https://navigames.netlify.app" target="_blank" rel="noopener" class="editorial-card-link">Open Portal &#8599;</a>
+                  <a href="https://github.com/naveenkumarr24cs-a11y/NAVIGAMESPAGE" target="_blank" rel="noopener" class="editorial-card-link">GitHub: NAVIGAMESPAGE &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Mobile Fight Game (Android) -->
+            <article id="game-mobilefight" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">Mobile Fight Game (Android)</h3>
+                <p class="note-desc">Native Kotlin Android 2D arcade fighter running on a dedicated 60fps GameThread with scratch physics, animation-synced RectF hitboxes/hurtboxes, corner-punish AIController v4, and parallax stages.</p>
+                <div class="note-actions">
+                  <a href="https://github.com/naveenkumarr24cs-a11y/Mobile-Fight-Game-" target="_blank" rel="noopener" class="editorial-card-link">GitHub: Mobile-Fight-Game- &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Unreal Engine 5 Racing & FPS -->
+            <article id="game-ue5" class="lp-card note-card editorial-slide-card">
+              <div class="note-card-body">
+                <h3 class="note-title">UE5 Car Racing AI &amp; 3D FPS</h3>
+                <p class="note-desc">Competitive Unreal Engine 5 vehicle AI following dynamic spline racing paths integrated into road meshes, paired with a 3D FPS built in Blueprints with character controllers, raycast hit detection, and UMG HUD.</p>
+                <div class="note-actions">
+                  <a href="https://www.linkedin.com/posts/naveenkumarr24cs_unrealengine-gamedevelopment-indiedev-activity-7433042502678507521-89wV" target="_blank" rel="noopener" class="editorial-card-link">Racing Demo &#8599;</a>
+                  <a href="https://www.linkedin.com/posts/naveenkumarr24cs_unrealengine-gamedevelopment-3dgamedevelopment-activity-7431347098782089216-E32S" target="_blank" rel="noopener" class="editorial-card-link">FPS Demo &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            </div>
+
+            <div class="carousel-pager" id="gamesPager" aria-label="Games carousel navigation">
+              <button type="button" id="gamesPrevBtn" class="pager-circle-btn" aria-label="Previous games">&larr;</button>
+              <span id="gamesPageCounter" class="pager-counter" aria-live="polite">1 / 3</span>
+              <button type="button" id="gamesNextBtn" class="pager-circle-btn" aria-label="Next games">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. SKILLS SECTION (Zone 2: Technical Arsenal — Cleaned Skills)
+         ================================================================ -->
+    <section id="skills" class="section-block lp-sec zone-panel" data-zone-idx="2" aria-labelledby="skillsTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">Core Stack &amp; Tooling</div>
+              <h2 id="skillsTitle" class="section-title">Technical Arsenal</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="skills-grid">
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Core Computer Science</h3>
+                <span class="skill-badge-num">01</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">Object-Oriented Programming (OOP)</li>
+                <li class="skill-chip">Data Structures &amp; Algorithms (DSA)</li>
+                <li class="skill-chip">Problem Solving</li>
+              </ul>
+            </article>
+
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Programming Languages</h3>
+                <span class="skill-badge-num">02</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">Java</li>
+                <li class="skill-chip">Python</li>
+                <li class="skill-chip">C++</li>
+                <li class="skill-chip">JavaScript / TypeScript</li>
+                <li class="skill-chip">Kotlin</li>
+              </ul>
+            </article>
+
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Web Technologies</h3>
+                <span class="skill-badge-num">03</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">HTML5</li>
+                <li class="skill-chip">CSS3</li>
+                <li class="skill-chip">React / Vite</li>
+              </ul>
+            </article>
+
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Backend</h3>
+                <span class="skill-badge-num">04</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">MongoDB</li>
+                <li class="skill-chip">Firebase</li>
+                <li class="skill-chip">MySQL</li>
+              </ul>
+            </article>
+
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Game Development</h3>
+                <span class="skill-badge-num">05</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">Unreal Engine 5</li>
+                <li class="skill-chip">Three.js</li>
+                <li class="skill-chip">WebGL</li>
+                <li class="skill-chip">HTML5 Canvas</li>
+              </ul>
+            </article>
+
+            <article class="lp-card skill-card">
+              <div class="skill-card-head">
+                <h3>Tools &amp; Platforms</h3>
+                <span class="skill-badge-num">06</span>
+              </div>
+              <ul class="skill-chips">
+                <li class="skill-chip">Git</li>
+                <li class="skill-chip">GitHub</li>
+                <li class="skill-chip">VS Code</li>
+                <li class="skill-chip">Android Studio</li>
+                <li class="skill-chip">Figma</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. COMPETITIONS SECTION (Zone 4: Equal Uniform 4-Card Grid)
+         ================================================================ -->
+    <section id="competitions" class="section-block lp-sec zone-panel" data-zone-idx="4" aria-labelledby="competitionsTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">Events &amp; Engineering Sprints</div>
+              <h2 id="competitionsTitle" class="section-title">Hackathons &amp; Contests</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="competitions-grid">
+            <article class="lp-card comp-card">
+              <span class="comp-level">National Hackathon &middot; Team Leader</span>
+              <h3>YUKTHA National Hackathon (PSG Tech)</h3>
+              <p>Led a team of 4 through a 24-hour sprint to build KrishiMitra AI, a smart agriculture platform with live mandi rates and weather advisories across 23 Indian languages, architecting the React Native stack and pitching live.</p>
+            </article>
+
+            <article class="lp-card comp-card">
+              <span class="comp-level">National Level</span>
+              <h3>MSME Idea Hackathon</h3>
+              <p>Presented PayanMitra, an all-India government bus tracking and transit companion covering 36 states and 700+ districts built with Kotlin, Jetpack Compose, and Firebase.</p>
+            </article>
+
+            <article class="lp-card comp-card">
+              <span class="comp-level">State Level</span>
+              <h3>Tamizhan Skill Ideathon</h3>
+              <p>Designed a Smart Education App using user-centered problem analysis and accessibility-first UX, presenting the adaptive learning architecture to evaluation stakeholders.</p>
+            </article>
+
+            <article class="lp-card comp-card">
+              <span class="comp-level">Global 24-Hour Programming Contest</span>
+              <h3>IEEEXtreme 20.0 (Oct 2026)</h3>
+              <p>Competed with Team BeyondLogics (team of 3) solving algorithmic problems during a 24-hour international IEEE programming contest, finishing 177th globally and 1st at PSNA College of Engineering and Technology (score 1069.77).</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. CONTACT SECTION (Zone 5: Direct Contact + Mailto Draft)
+         ================================================================ -->
+    <section id="contact" class="section-block lp-sec zone-panel" data-zone-idx="5" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="zone-drawer-scroll">
+          <div class="drawer-head-row">
+            <header class="section-header">
+              <div class="section-kicker">Get In Touch</div>
+              <h2 id="contactTitle" class="section-title">Let&rsquo;s talk.</h2>
+            </header>
+            <button type="button" class="plate plate-close zone-close-btn" aria-label="Close panel">&times; Close</button>
+          </div>
+
+          <div class="contact-bookshelf-stage">
+            <div class="bookshelf-wrap">
+              <div class="bookshelf-books" role="navigation" aria-label="Social and contact books">
+                <a href="https://github.com/naveenkumarr24cs-a11y" target="_blank" rel="noopener" class="shelf-book book-tilted" title="GitHub (15 Repositories)">
+                  <img src="assets/images/book_github.png" alt="GitHub" width="64" height="228" decoding="async"/>
+                </a>
+                <a href="https://www.linkedin.com/in/naveenkumarr24cs/" target="_blank" rel="noopener" class="shelf-book" title="LinkedIn Profile">
+                  <img src="assets/images/book_linkedin.png" alt="LinkedIn" width="64" height="228" decoding="async"/>
+                </a>
+                <a href="https://navigames.netlify.app" target="_blank" rel="noopener" class="shelf-book" title="NaviGames Browser Arcade">
+                  <img src="assets/images/book_games.png" alt="NaviGames" width="64" height="228" decoding="async"/>
+                </a>
+                <button type="button" id="emailBookBtn" class="shelf-book shelf-book-btn" title="Open direct message dialog">
+                  <img src="assets/images/book_email.png" alt="Email" width="64" height="228" decoding="async"/>
+                </button>
+              </div>
+              <img src="assets/images/contact_shelf.png" alt="Illustrated wooden wall bookshelf with potted plants and interactive profile books" class="bookshelf-base-img" width="860" height="341" decoding="async"/>
+            </div>
+
+            <div class="bookshelf-meta-bar">
+              <a href="mailto:naveenkumarnaveenkumar5277@gmail.com" class="bookshelf-direct-link">naveenkumarnaveenkumar5277@gmail.com</a>
+              <span class="bookshelf-sep" aria-hidden="true">&middot;</span>
+              <a href="tel:+918838303331" class="bookshelf-direct-link">+91 8838303331</a>
+              <span class="bookshelf-sep" aria-hidden="true">&middot;</span>
+              <span>Dindigul, Tamil Nadu</span>
+            </div>
+
+            <div class="bookshelf-cta-row">
+              <button type="button" id="openContactModalBtn" class="lp-btn">Write a Message</button>
+              <a href="Naveen_Kumar_Resume_V27.pdf" class="lp-btn" download>Download Resume (A4 PDF)</a>
+            </div>
+          </div>
+
+          <div id="contactModalWrap" class="contact-modal-wrap" aria-label="Direct Contact &amp; Message Form">
+            <div class="contact-modal-dialog">
+              <div class="contact-modal-head">
+                <h3>Start a Conversation</h3>
+                <button type="button" id="closeContactModalBtn" class="plate plate-sm contact-modal-close" aria-label="Close message window">&times; Close</button>
+              </div>
+              <div class="contact-grid">
+                <div>
+                  <ul class="contact-cards">
+                    <li class="lp-card contact-item">
+                      <span class="contact-label">Email</span>
+                      <a href="mailto:naveenkumarnaveenkumar5277@gmail.com" class="contact-link">naveenkumarnaveenkumar5277@gmail.com</a>
+                    </li>
+                    <li class="lp-card contact-item">
+                      <span class="contact-label">Phone &amp; Location</span>
+                      <a href="tel:+918838303331" class="contact-link">+91 8838303331</a>
+                      <p class="contact-loc">Dindigul, Tamil Nadu, India</p>
+                    </li>
+                    <li class="lp-card contact-item">
+                      <span class="contact-label">LinkedIn</span>
+                      <a href="https://www.linkedin.com/in/naveenkumarr24cs/" target="_blank" rel="noopener" class="contact-link">linkedin.com/in/naveenkumarr24cs</a>
+                    </li>
+                    <li class="lp-card contact-item">
+                      <span class="contact-label">GitHub</span>
+                      <a href="https://github.com/naveenkumarr24cs-a11y" target="_blank" rel="noopener" class="contact-link">github.com/naveenkumarr24cs-a11y</a>
+                    </li>
+                  </ul>
+
+                  <a href="Naveen_Kumar_Resume_V27.pdf" class="lp-btn" download>Download Resume (A4 PDF)</a>
+                </div>
+
+                <form class="lp-card contact-form" id="contactForm" novalidate>
+                  <div class="field">
+                    <label for="cfName">Your Name</label>
+                    <input type="text" id="cfName" name="name" placeholder="Your name" autocomplete="name" required/>
+                  </div>
+                  <div class="field">
+                    <label for="cfEmail">Your Email</label>
+                    <input type="email" id="cfEmail" name="email" placeholder="you@example.com" autocomplete="email" required/>
+                  </div>
+                  <div class="field">
+                    <label for="cfMessage">Message</label>
+                    <textarea id="cfMessage" name="message" placeholder="Tell me about your team, project, or opportunity..." required></textarea>
+                  </div>
+                  <button type="submit" class="lp-btn">Send Email Message</button>
+                  <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- World Mode Bottom-Left Audio Toggle Plate -->
+  <button type="button" id="soundBtn" class="plate world-sound-btn" aria-pressed="true" title="Toggle world sound effects">
+    <img id="soundBtnIcon" src="assets/images/icon_sound_on.png" alt="Audio on" width="18" height="18"/>
+  </button>
+
+  <!-- Playable World Fixed Controls Bar + Checkpoint Progress Stepper (World Mode) -->
+  <div id="worldGameHud" class="world-game-hud" aria-label="2D Exploration Controls">
+    <div id="shrineActionPrompt" class="plate shrine-prompt" hidden>
+      Press [E] or tap &ldquo;Companion&rdquo; to visit this house
+    </div>
+    <div class="world-hud-row">
+      <button type="button" id="hudWalkLeft" class="plate hud-walk-btn" aria-label="Walk Left">&larr;</button>
+      <button type="button" id="hudCompanionCmd" class="plate hud-cmd-btn">Companion [E]</button>
+      <button type="button" id="hudWalkRight" class="plate hud-walk-btn" aria-label="Walk Right">&rarr;</button>
+      <div class="checkpoint-dots" role="group" aria-label="World Checkpoints">
+        <button type="button" class="plate cp-dot is-current" data-cp="0" title="0: Origin">0</button>
+        <button type="button" class="plate cp-dot" data-cp="1" title="1: About Me">1</button>
+        <button type="button" class="plate cp-dot" data-cp="2" title="2: Skills">2</button>
+        <button type="button" class="plate cp-dot" data-cp="3" title="3: Projects">3</button>
+        <button type="button" class="plate cp-dot" data-cp="4" title="4: Competitions">4</button>
+        <button type="button" class="plate cp-dot" data-cp="5" title="5: Contact">5</button>
+      </div>
+      <span id="shrineProgressPill" class="world-pct">Houses: 0 / 5</span>
+    </div>
+  </div>
+
+  <!-- Read Mode Global Roaming PNG Butterflies Overlay -->
+  <canvas id="readButterflyCanvas" class="read-butterfly-canvas" aria-hidden="true"></canvas>
+
+  <!-- Read Mode Footer (inspired by deepalipathe.com/landing/ footer banner) -->
+  <footer class="site-footer">
+    <div class="lp-foot-banner">
+      <div class="wrap lp-foot-grid">
+        <div class="lp-foot-copy">
+          <h2>Curious about the playable 2D version?</h2>
+          <button type="button" id="footerPlayWorldBtn" class="lp-btn">Explore the 2D trail.</button>
+        </div>
+        <div class="lp-foot-scene" aria-hidden="true">
+          <img src="assets/images/hero_duo.png" alt="Explorer and black cat companion in coastal trail footer" width="320" height="260"/>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-inner">
+      <p>Naveen Kumar &middot; Dindigul, Tamil Nadu</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://www.linkedin.com/in/naveenkumarr24cs/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/naveenkumarr24cs-a11y" target="_blank" rel="noopener">GitHub (15 Repos)</a>
+        <a href="https://navigames.netlify.app" target="_blank" rel="noopener">navigames.netlify.app</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/ground_profile.js" defer></script>
+  <script src="assets/js/hero_about_scenes.js" defer></script>
+  <script src="assets/js/world2d.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

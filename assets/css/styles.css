@@ -1,0 +1,2164 @@
+/* ==========================================================================
+   GeistPixelSquare + Unified Pixel-Storybook Style & Theme Variables
+   Matches deepalipathe.com (pin.it/4741iBS5d) across Picker, Read Mode & Game
+   ========================================================================== */
+@font-face {
+  font-family: "GeistPixelSquare";
+  src: url("../fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-pixel: "GeistPixelSquare", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Editorial Web / Plate Palette */
+  --ink: #141414;
+  --text: #4a4a4a;
+  --line: #111111;
+  --plate-border: #333333;
+  --paper: #ffffff;
+  --paper-soft: #f6f6f6;
+  --paper-rule: #e4e4e4;
+  --sky-pick: #a8d5ee;
+  --focus-gold: #f2b705;
+
+  /* Storybook Game Palette (Day) */
+  --world-sky: #7cb8c8;
+  --panel: #fbf3dc;
+  --panel-2: #f1e3bf;
+  --page: #f6edd3;
+  --page-line: #dccaa0;
+  --wood: #9a6334;
+  --wood-dk: #5e3a1c;
+  --bark: #2b1c12;
+  --muted-sepia: #6b5440;
+  --leaf: #3f7d3a;
+  --leaf-fg: #fbf3dc;
+  --gold: #e0a43a;
+  --terracotta: #e86a33;
+  --cyan-eye: #8ceae6;
+}
+
+html[data-theme="night"] {
+  --world-sky: #1b2440;
+  --panel: #ecdfbd;
+  --panel-2: #dfcd9f;
+  --page: #f4ebd2;
+  --page-line: #cbb88f;
+  --wood: #7d4f29;
+  --wood-dk: #3f2712;
+  --bark: #140d08;
+  --muted-sepia: #5e4934;
+  --leaf: #4f9a48;
+  --gold: #f2c35a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  background: var(--paper);
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-gold);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--line);
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--ink);
+  z-index: 400;
+  transition: width 0.08s linear;
+}
+
+.wrap {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Shared Zero-Radius Neo-Pixel Plates & Cards (Unified Design System)
+   ========================================================================== */
+.plate,
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 0;
+  border: 2px solid var(--plate-border);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: 3px 3px 0 var(--plate-border);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.plate:hover,
+.lp-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--plate-border);
+}
+
+.plate:active,
+.lp-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--plate-border);
+}
+
+.plate-sm {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.plate-accent {
+  background: var(--leaf);
+  color: var(--leaf-fg);
+  border-color: var(--bark);
+  box-shadow: 3px 3px 0 var(--bark);
+}
+
+.plate-accent:hover {
+  box-shadow: 4px 4px 0 var(--bark);
+}
+
+.lp-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lp-card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lp-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+/* ==========================================================================
+   Mode Visibility Routing (Picker vs Read Mode vs World Mode)
+   ========================================================================== */
+body.is-picker-mode {
+  background: var(--sky-pick);
+  overflow: hidden;
+}
+
+body.is-picker-mode .read-header,
+body.is-picker-mode .world-topbar,
+body.is-picker-mode .world-welcome-bubble,
+body.is-picker-mode .page-shell,
+body.is-picker-mode .world-sound-btn,
+body.is-picker-mode .world-game-hud,
+body.is-picker-mode .site-footer {
+  display: none !important;
+}
+
+body.is-read-mode {
+  background: var(--paper);
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+body.is-read-mode .world-stage,
+body.is-read-mode .mode-picker-screen,
+body.is-read-mode .world-topbar,
+body.is-read-mode .world-welcome-bubble,
+body.is-read-mode .world-sound-btn,
+body.is-read-mode .world-game-hud,
+body.is-read-mode .zone-close-btn {
+  display: none !important;
+}
+
+body.is-read-mode .read-header {
+  display: block;
+}
+
+body.is-read-mode .page-shell,
+body.is-read-mode .zone-panel,
+body.is-read-mode .site-footer {
+  display: block;
+}
+
+body.is-world-mode {
+  background: var(--world-sky);
+  overflow: hidden;
+}
+
+body.is-world-mode .mode-picker-screen,
+body.is-world-mode .read-header,
+body.is-world-mode .site-footer {
+  display: none !important;
+}
+
+body.is-world-mode .zone-panel {
+  display: none;
+}
+
+body.is-world-mode .zone-panel[data-zone-idx="0"] {
+  display: none !important;
+}
+
+body.is-world-mode .zone-panel.is-active-zone {
+  display: block;
+}
+
+/* ==========================================================================
+   2D World Canvas Backdrop (Picker & World Mode)
+   ========================================================================== */
+.world-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--world-sky);
+}
+
+.world-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: auto;
+}
+
+.world-dusk-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+  transition: background-color 0.35s ease;
+}
+
+html[data-theme="night"] body.is-world-mode .world-dusk-veil {
+  background: rgba(15, 47, 88, 0.38);
+}
+
+/* ==========================================================================
+   1. LANDING MODE PICKER (pin.it/4741iBS5d opening screen)
+   ========================================================================== */
+.mode-picker-screen {
+  position: relative;
+  z-index: 50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(36px, 8vh, 84px) 20px 24px;
+}
+
+.picker-inner {
+  width: min(740px, 100%);
+}
+
+.picker-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1c3a4a;
+  margin-bottom: 8px;
+}
+
+.picker-heading {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pick-card {
+  text-align: left;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
+  padding: 20px 18px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pick-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.pick-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.pick-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.pick-card-title img {
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.pick-card-desc {
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   2. READ MODE HEADER & HERO (matches deepalipathe.com/landing/)
+   ========================================================================== */
+.read-header {
+  position: relative;
+  z-index: 165;
+  background: transparent;
+}
+
+body.is-read-mode .read-header {
+  background: transparent;
+}
+
+.lp-bar {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lp-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.lp-nav {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lp-nav a {
+  padding: 8px 12px;
+  font-size: 17px;
+  color: var(--ink);
+  border-radius: 6px;
+  transition: background-color 0.14s ease;
+  white-space: nowrap;
+}
+
+.lp-nav a:hover,
+.lp-nav a.is-active {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--paper);
+  border: 2px solid var(--plate-border);
+  box-shadow: 2px 2px 0 var(--plate-border);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 15px;
+}
+
+.menu-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* Deepali Sky-to-White Editorial Hero with Parallax Clouds */
+body.is-read-mode .lp-hero {
+  position: relative;
+  margin-top: -70px;
+  padding: 118px 0 46px;
+  background: linear-gradient(180deg, #5db4e5 0%, #8cc9ed 42%, #cbe7f7 76%, #ffffff 100%);
+  border-bottom: 1px solid var(--paper-rule);
+  overflow: hidden;
+}
+
+.hero-clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-image: url("../images/clouds_parallax.png");
+  background-repeat: repeat-x;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-clouds--back {
+  top: 12px;
+  height: 260px;
+  background-size: 1600px 260px;
+  opacity: 0.72;
+  animation: heroCloudsDriftSlow 96s linear infinite;
+}
+
+.hero-clouds--front {
+  top: 64px;
+  height: 220px;
+  background-size: 1280px 220px;
+  opacity: 0.94;
+  animation: heroCloudsDriftFast 58s linear infinite;
+}
+
+@keyframes heroCloudsDriftSlow {
+  from { background-position: 0 0; }
+  to { background-position: -1600px 0; }
+}
+
+@keyframes heroCloudsDriftFast {
+  from { background-position: -320px 0; }
+  to { background-position: -1600px 0; }
+}
+
+.lp-hero-inner {
+  position: relative;
+  z-index: 3;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: end;
+  gap: 28px;
+}
+
+.lp-hero-copy {
+  padding-bottom: 24px;
+}
+
+.lp-hero h1 {
+  font-size: clamp(44px, 6.2vw, 88px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.lp-hero-sub {
+  max-width: 640px;
+  font-size: 17.5px;
+  line-height: 1.46;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 26px;
+}
+
+.hero-sub-lead {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lp-hero-art {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero-pet-canvas {
+  width: min(520px, 100%);
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   3. READ MODE CONTENT SECTIONS (#ffffff editorial grid)
+   ========================================================================== */
+body.is-read-mode .lp-sec {
+  padding: 64px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.drawer-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-header {
+  max-width: 720px;
+}
+
+.section-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: clamp(26px, 2.9vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.section-lead {
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.zone-close-btn {
+  display: none;
+  flex-shrink: 0;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.repo-count-pill {
+  font-size: 14px;
+  color: var(--text);
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  background: var(--paper-soft);
+}
+
+/* Deepali Perch & Colleagues/Notes Carousels (Projects & Interactive Games) */
+.projects-carousel-stage,
+.games-carousel-stage {
+  position: relative;
+  margin-top: 138px;
+}
+
+.lp-percher {
+  position: absolute;
+  top: -133px;
+  right: 32px;
+  width: 196px;
+  height: auto;
+  z-index: 25;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(20, 42, 34, 0.14));
+}
+
+.lp-percher--projects {
+  top: -133px;
+}
+
+.lp-percher--games {
+  top: -145px;
+}
+
+.projects-grid,
+.games-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 6px 14px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.projects-grid::-webkit-scrollbar,
+.games-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.editorial-slide-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  min-width: 300px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 112px 24px 24px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.editorial-slide-card .project-body,
+.editorial-slide-card .note-card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-role-sub {
+  font-size: 13px;
+  color: var(--muted-sepia);
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.note-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.note-desc {
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.note-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.editorial-card-link {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editorial-card-link:hover {
+  color: var(--leaf);
+}
+
+.world-zone3-tabs {
+  display: none;
+}
+
+.carousel-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.pager-circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.pager-circle-btn:hover:not(:disabled) {
+  background: var(--sky-glow);
+  transform: translateY(-2px);
+}
+
+.pager-circle-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  border-color: #9ca3af;
+  color: #6b7280;
+}
+
+.pager-counter {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 58px;
+  text-align: center;
+}
+
+.about-portrait-canvas,
+.about-portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 788;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-banner {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--line);
+  background: #102a33;
+}
+
+.project-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-banner img {
+  transform: scale(1.03);
+}
+
+.project-category-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.tech-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tech-pill {
+  padding: 3px 9px;
+  font-size: 12px;
+  background: var(--paper-soft);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+
+.project-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* About Me Editorial Section */
+.about-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 26px;
+}
+
+.about-scene-frame {
+  overflow: hidden;
+  background: #7cb8c8;
+}
+
+.about-chase-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.about-prose {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.activities-block {
+  margin: 16px 0 18px;
+  padding: 14px 16px;
+  background: var(--paper-soft);
+  border: 2px solid var(--line);
+  border-left: 5px solid var(--leaf);
+}
+
+.activities-heading {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.activities-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.activities-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.activities-list li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--leaf);
+}
+
+.timeline-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.timeline-card {
+  padding: 16px 18px;
+  border-left: 5px solid var(--wood);
+}
+
+.timeline-card.is-cert {
+  border-left-color: var(--leaf);
+}
+
+.timeline-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.timeline-card p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.timeline-meta {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wood-dk);
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 18px 20px;
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.skill-badge-num {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.skill-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  padding: 5px 10px;
+  font-size: 13px;
+  background: var(--paper-soft);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+
+/* Competitions Grid */
+.competitions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.comp-card {
+  padding: 20px 22px;
+}
+
+.comp-level {
+  display: inline-block;
+  padding: 3px 9px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+
+.comp-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.comp-card p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Deepali Coastal Bookshelf Contact Stage + Interactive Dialog */
+.contact-bookshelf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0 8px;
+}
+
+.bookshelf-wrap {
+  position: relative;
+  container-type: inline-size;
+  width: min(680px, 100%);
+  margin: 34px auto 12px;
+}
+
+.bookshelf-base-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.bookshelf-books {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 48.0%;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 1.0cqw, 8px);
+}
+
+.shelf-book,
+.shelf-book-btn {
+  display: inline-block;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shelf-book img {
+  width: clamp(27px, 7.6cqw, 48px);
+  height: auto;
+  display: block;
+  transform-origin: bottom center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.shelf-book.book-tilted img {
+  transform: rotate(-11deg) translateX(-4px);
+}
+
+.shelf-book:hover img,
+.shelf-book:focus-visible img,
+.shelf-book:active img,
+.shelf-book.is-peeking img,
+.shelf-book.is-tapped img {
+  transform: translateY(-14px) scale(1.05);
+  filter: drop-shadow(0 8px 14px rgba(14, 23, 38, 0.24));
+}
+
+.shelf-book.book-tilted:hover img,
+.shelf-book.book-tilted:focus-visible img,
+.shelf-book.book-tilted:active img,
+.shelf-book.book-tilted.is-peeking img,
+.shelf-book.book-tilted.is-tapped img {
+  transform: rotate(-5deg) translateY(-14px) translateX(-3px) scale(1.05);
+}
+
+.bookshelf-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text);
+  margin: 6px 0 18px;
+}
+
+.bookshelf-direct-link {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.bookshelf-direct-link:hover {
+  text-decoration: underline;
+}
+
+.bookshelf-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+body.is-read-mode .contact-modal-wrap {
+  display: none;
+}
+
+body.is-read-mode .contact-modal-wrap.is-open {
+  position: fixed;
+  inset: 0;
+  z-index: 340;
+  background: rgba(14, 23, 38, 0.56);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+body.is-read-mode .contact-modal-dialog {
+  width: min(820px, 100%);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 22px 24px;
+}
+
+.contact-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.contact-modal-head h3 {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* Global Read Mode Roaming PNG Butterflies */
+.read-butterfly-canvas {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 195;
+}
+
+body.is-read-mode .read-butterfly-canvas {
+  display: block;
+}
+
+/* Contact Section Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-cards {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contact-item {
+  padding: 14px 16px;
+}
+
+.contact-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-sepia);
+  margin-bottom: 3px;
+}
+
+.contact-link {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.contact-loc {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.contact-form {
+  padding: 20px 22px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+}
+
+.field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.form-status {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--leaf);
+}
+
+.site-footer {
+  padding: 0 0 32px;
+  background: var(--paper);
+}
+
+.lp-foot-banner {
+  background: linear-gradient(180deg, #ffffff 0%, #c8e7f6 38%, #7cb8c8 100%);
+  border-bottom: 2px solid var(--line);
+  padding: 48px 0 0;
+  margin-bottom: 24px;
+}
+
+.lp-foot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lp-foot-copy {
+  padding-bottom: 44px;
+  max-width: 520px;
+}
+
+.lp-foot-copy h2 {
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.lp-foot-scene img {
+  width: min(300px, 100%);
+  height: auto;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. INSIDE GAME WORLD HUD & PARCHMENT SHEET DRAWERS (World Mode)
+   ========================================================================== */
+.world-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  pointer-events: none;
+}
+
+.world-logo {
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--panel);
+  text-shadow: 2px 2px 0 var(--bark);
+  white-space: nowrap;
+}
+
+.world-topbar-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.world-nav-btn,
+.world-nav-link,
+.world-mode-switch {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.world-nav-btn.is-active {
+  background: var(--leaf);
+  color: var(--leaf-fg);
+  border-color: var(--bark);
+}
+
+.world-icon-btn {
+  padding: 7px 8px;
+}
+
+.world-icon-btn img,
+.world-sound-btn img {
+  image-rendering: pixelated;
+}
+
+.world-sound-btn {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 220;
+  padding: 8px 9px;
+}
+
+/* Intro Speech Bubble (cream parchment card on World entry) */
+.world-welcome-bubble {
+  position: fixed;
+  top: 66px;
+  left: 22px;
+  z-index: 195;
+  width: min(500px, calc(100vw - 44px));
+  padding: 16px 18px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--page) 100%);
+  border: 3px solid var(--wood-dk);
+  box-shadow: 4px 4px 0 rgba(20, 13, 8, 0.42);
+  color: var(--bark);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.world-welcome-bubble[hidden] {
+  display: none !important;
+}
+
+.world-welcome-bubble kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--paper);
+  border: 1.5px solid var(--wood-dk);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bark);
+}
+
+.welcome-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* World Mode Bottom-Right Controls & Progress */
+.world-game-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 74px);
+}
+
+.shrine-prompt {
+  padding: 7px 12px;
+  font-size: 13px;
+  background: var(--panel);
+  border-color: var(--wood-dk);
+  color: var(--bark);
+  box-shadow: 3px 3px 0 var(--bark);
+}
+
+.shrine-prompt[hidden] {
+  display: none !important;
+}
+
+.world-hud-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hud-walk-btn,
+.hud-cmd-btn {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.hud-cmd-btn.is-pulsing {
+  background: var(--leaf);
+  color: var(--leaf-fg);
+  border-color: var(--bark);
+}
+
+.checkpoint-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cp-dot {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.cp-dot.is-unlocked {
+  background: var(--panel);
+  border-color: var(--wood-dk);
+  color: var(--bark);
+}
+
+.cp-dot.is-current {
+  background: var(--gold);
+  color: var(--bark);
+  border-color: var(--bark);
+}
+
+.world-pct {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--panel);
+  text-shadow: 1px 1px 0 var(--bark);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Warm Parchment Sheet Drawers (Inside Game Chapter Modals — matches ref)
+   ========================================================================== */
+body.is-world-mode .section-block.zone-panel.is-active-zone {
+  position: relative;
+  z-index: 205;
+  padding: 66px 0 0;
+}
+
+body.is-world-mode .zone-close-btn {
+  display: inline-flex;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+body.is-world-mode .zone-drawer-scroll {
+  max-height: calc(100vh - 445px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 26px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--page) 100%);
+  border: 4px solid var(--wood-dk);
+  outline: 2px solid var(--wood);
+  box-shadow: 6px 6px 0 rgba(20, 13, 8, 0.44);
+  scrollbar-width: thin;
+  scrollbar-color: var(--wood) var(--panel-2);
+}
+
+body.is-world-mode .zone-drawer-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.is-world-mode .zone-drawer-scroll::-webkit-scrollbar-track {
+  background: var(--panel-2);
+}
+
+body.is-world-mode .zone-drawer-scroll::-webkit-scrollbar-thumb {
+  background: var(--wood);
+}
+
+body.is-world-mode .zone-drawer-scroll .section-kicker {
+  color: var(--leaf);
+}
+
+body.is-world-mode .zone-drawer-scroll .section-title,
+body.is-world-mode .zone-drawer-scroll h3,
+body.is-world-mode .zone-drawer-scroll .activities-list li,
+body.is-world-mode .zone-drawer-scroll .contact-link {
+  color: var(--bark);
+}
+
+body.is-world-mode .zone-drawer-scroll .section-lead,
+body.is-world-mode .zone-drawer-scroll .about-prose,
+body.is-world-mode .zone-drawer-scroll .project-desc,
+body.is-world-mode .zone-drawer-scroll .timeline-card p,
+body.is-world-mode .zone-drawer-scroll .comp-card p,
+body.is-world-mode .zone-drawer-scroll .repo-count-pill {
+  color: var(--muted-sepia);
+}
+
+body.is-world-mode .zone-drawer-scroll .lp-card,
+body.is-world-mode .zone-drawer-scroll .activities-block,
+body.is-world-mode .zone-drawer-scroll .repo-count-pill {
+  background: #fdf8eb;
+  border-color: var(--wood-dk);
+  box-shadow: 3px 3px 0 var(--wood-dk);
+}
+
+body.is-world-mode .zone-drawer-scroll .skill-chip,
+body.is-world-mode .zone-drawer-scroll .tech-pill,
+body.is-world-mode .zone-drawer-scroll .project-category-badge,
+body.is-world-mode .zone-drawer-scroll .comp-level,
+body.is-world-mode .zone-drawer-scroll .skill-badge-num {
+  background: var(--panel-2);
+  border-color: var(--wood-dk);
+  color: var(--bark);
+}
+
+body.is-world-mode .zone-drawer-scroll .timeline-card,
+body.is-world-mode .zone-drawer-scroll .project-card,
+body.is-world-mode .zone-drawer-scroll .skill-card,
+body.is-world-mode .zone-drawer-scroll .comp-card,
+body.is-world-mode .zone-drawer-scroll .contact-item,
+body.is-world-mode .zone-drawer-scroll .contact-form {
+  border-color: var(--wood-dk);
+}
+
+/* World Mode Repaired About Me Diary + Projects/Contact Adapters */
+body.is-world-mode #about .about-editorial-grid {
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+body.is-world-mode #about .about-scene-frame {
+  border-width: 2px;
+}
+
+body.is-world-mode #about .about-prose {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+body.is-world-mode #about .activities-block {
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+body.is-world-mode #about .activities-heading {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+body.is-world-mode #about .activities-list li {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+body.is-world-mode #about .timeline-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.is-world-mode #about .timeline-card {
+  padding: 10px 12px;
+  box-shadow: 2px 2px 0 var(--wood-dk);
+}
+
+body.is-world-mode #about .timeline-card h3 {
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+body.is-world-mode #about .timeline-card p,
+body.is-world-mode #about .timeline-meta {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+body.is-world-mode #projects .projects-carousel-stage,
+body.is-world-mode #games .games-carousel-stage {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+body.is-world-mode .lp-percher,
+body.is-world-mode .carousel-pager {
+  display: none;
+}
+
+body.is-world-mode .world-zone3-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+body.is-world-mode .world-subtab.is-active {
+  background: var(--leaf);
+  color: var(--leaf-fg);
+  border-color: var(--bark);
+}
+
+body.is-world-mode .zone-panel.is-world-subview-hidden {
+  display: none !important;
+}
+
+body.is-world-mode #projects .projects-grid,
+body.is-world-mode #games .games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-x: visible;
+  padding: 2px;
+}
+
+body.is-world-mode .editorial-slide-card {
+  flex: none;
+  min-width: 0;
+  padding: 16px 18px 18px;
+}
+
+body.is-world-mode #contact .contact-bookshelf-stage,
+body.is-world-mode #contact .contact-modal-head {
+  display: none;
+}
+
+body.is-world-mode #contact .contact-modal-wrap {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-clouds--back,
+  .hero-clouds--front {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   5. Responsive Breakpoints (Tablet & Mobile <= 780px)
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .lp-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .lp-hero-art {
+    justify-content: flex-start;
+  }
+  .hero-pet-canvas {
+    width: min(360px, 100%);
+  }
+  .editorial-slide-card {
+    flex: 0 0 calc((100% - 22px) / 2);
+  }
+  .projects-carousel-stage,
+  .games-carousel-stage {
+    margin-top: 122px;
+  }
+  .lp-percher {
+    width: 168px;
+    right: 24px;
+  }
+  .lp-percher--projects {
+    top: -114px;
+  }
+  .lp-percher--games {
+    top: -125px;
+  }
+  .editorial-slide-card {
+    padding: 98px 20px 22px;
+  }
+  .skills-grid,
+  .about-editorial-grid,
+  .timeline-list,
+  .competitions-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  body.is-read-mode .lp-hero {
+    margin-top: -58px;
+    padding: 84px 0 32px;
+  }
+  body.is-read-mode .lp-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: end;
+    gap: 10px 10px;
+  }
+  body.is-read-mode .lp-hero-copy {
+    display: contents;
+    padding-bottom: 0;
+  }
+  body.is-read-mode .lp-hero h1 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(28px, 8.2vw, 38px);
+    line-height: 1.06;
+    margin-bottom: 0;
+    align-self: center;
+  }
+  body.is-read-mode .lp-hero-art {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: end;
+  }
+  body.is-read-mode .hero-pet-canvas {
+    width: 150px;
+    max-width: 100%;
+  }
+  body.is-read-mode .lp-hero-sub {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 15px;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+  body.is-read-mode .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    gap: 8px;
+  }
+  body.is-read-mode .hero-actions .lp-btn {
+    padding: 9px 12px;
+    font-size: 13.5px;
+  }
+  .projects-carousel-stage,
+  .games-carousel-stage {
+    margin-top: 108px;
+  }
+  .lp-percher {
+    width: 144px;
+    right: calc(12% + 14px);
+  }
+  .lp-percher--projects {
+    top: -98px;
+  }
+  .lp-percher--games {
+    top: -107px;
+  }
+  .editorial-slide-card {
+    flex: 0 0 88%;
+    min-width: 260px;
+    padding: 86px 18px 18px;
+  }
+  body.is-world-mode #about .about-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  body.is-world-mode #about .about-scene-frame {
+    max-width: 220px;
+  }
+  body.is-world-mode #about .timeline-list,
+  body.is-world-mode #projects .projects-grid,
+  body.is-world-mode #games .games-grid {
+    grid-template-columns: 1fr;
+  }
+  .wrap,
+  .lp-bar,
+  .lp-hero-inner {
+    padding: 0 16px;
+  }
+
+  .lp-bar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .lp-nav {
+    display: none;
+    position: absolute;
+    top: 56px;
+    right: 16px;
+    width: 210px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    z-index: 250;
+  }
+
+  .lp-nav.is-open {
+    display: flex;
+  }
+
+  .lp-nav li + li {
+    border-top: 1px solid var(--paper-rule);
+  }
+
+  .lp-nav a {
+    display: block;
+    padding: 11px 14px;
+  }
+
+  .lp-nav .mode-toggle-btn {
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    justify-content: flex-start;
+    padding: 11px 14px;
+  }
+
+  .mode-picker-screen {
+    padding: 18px 16px 24px;
+  }
+
+  .picker-eyebrow {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .picker-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .picker-heading {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .pick-card {
+    padding: 12px 13px;
+  }
+
+  .pick-card-title {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .pick-card-desc {
+    font-size: 12.5px;
+    line-height: 1.32;
+  }
+
+  .world-topbar {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .world-logo {
+    font-size: 16px;
+  }
+
+  .world-topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px;
+    overflow: visible;
+  }
+
+  .world-nav-btn,
+  .world-nav-link,
+  .world-mode-switch {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .world-icon-btn {
+    padding: 4px 6px;
+  }
+
+  .world-welcome-bubble {
+    top: 114px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  body.is-world-mode .section-block.zone-panel.is-active-zone {
+    padding: 110px 0 0;
+  }
+
+  body.is-world-mode .zone-drawer-scroll {
+    max-height: calc(100vh - 445px);
+    padding: 14px 14px 18px;
+  }
+
+  .world-sound-btn {
+    left: 10px;
+    bottom: 10px;
+    padding: 7px 8px;
+  }
+
+  .world-game-hud {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 64px);
+  }
+
+  .hud-walk-btn,
+  .hud-cmd-btn {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .cp-dot {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .world-pct {
+    display: none;
+  }
+
+  .about-meta-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   6. Auto Mobile Horizontal Screen (World Mode ONLY, never Read/Picker Mode)
+   ========================================================================== */
+html.is-mobile-world-landscape {
+  overflow: hidden;
+  background: var(--world-sky);
+}
+
+html.is-mobile-world-landscape body.is-world-mode {
+  position: fixed;
+  top: 0;
+  left: var(--world-rot-h, 100vw);
+  width: var(--world-rot-w, 100vh);
+  height: var(--world-rot-h, 100vw);
+  min-height: 0;
+  transform: rotate(90deg);
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-topbar,
+body.is-world-mode .world-topbar {
+  padding: 10px 14px;
+  flex-wrap: nowrap;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-logo {
+  font-size: 16px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-topbar-actions {
+  width: auto;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-nav-btn,
+html.is-mobile-world-landscape body.is-world-mode .world-mode-switch {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-welcome-bubble {
+  top: 52px;
+  left: 14px;
+  width: min(470px, calc(100% - 28px));
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.38;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .section-block.zone-panel.is-active-zone {
+  padding: 48px 0 0;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .zone-drawer-scroll {
+  max-height: calc(var(--world-rot-h, 390px) - 120px);
+  padding: 14px 16px 16px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode #about .about-editorial-grid {
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode #about .timeline-list,
+html.is-mobile-world-landscape body.is-world-mode #projects .projects-grid,
+html.is-mobile-world-landscape body.is-world-mode #games .games-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-pct {
+  display: inline-block;
+  font-size: 11px;
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-game-hud {
+  right: 12px;
+  bottom: 8px;
+  max-width: calc(100% - 64px);
+}
+
+html.is-mobile-world-landscape body.is-world-mode .world-sound-btn {
+  left: 10px;
+  bottom: 8px;
+  padding: 6px 8px;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  body.is-world-mode .world-topbar {
+    padding: 8px 14px;
+  }
+  body.is-world-mode .world-welcome-bubble {
+    top: 50px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+  }
+  body.is-world-mode .section-block.zone-panel.is-active-zone {
+    padding: 46px 0 0;
+  }
+  body.is-world-mode .zone-drawer-scroll {
+    max-height: calc(100vh - 126px);
+    padding: 14px 16px;
+  }
+}
