@@ -48,7 +48,7 @@
   }
   </script>
 </head>
-<body class="is-picker-mode">
+<body class="is-read-mode">
   <a href="#mainContent" class="skip-link">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -59,39 +59,11 @@
   </div>
 
   <!-- ================================================================
-       LANDING MODE PICKER (matches pin.it/4741iBS5d initial screen)
-       ================================================================ -->
-  <section id="modePickerScreen" class="mode-picker-screen" aria-label="Choose Portfolio Experience">
-    <div class="picker-inner">
-      <p class="picker-eyebrow">Naveen Kumar &middot; Software Engineer</p>
-      <h1 class="picker-heading">Hello, explorer!<br/>Pick your path into my world.</h1>
-
-      <div class="picker-grid">
-        <button type="button" id="pickReadBtn" class="pick-card">
-          <div class="pick-card-title">
-            <img src="assets/images/icon_book.png" alt="" width="24" height="24"/>
-            <span>Read mode</span>
-          </div>
-          <p class="pick-card-desc">A clean, focused portfolio with all 15 GitHub builds, skills, activities, and resume.</p>
-        </button>
-
-        <button type="button" id="pickWorldBtn" class="pick-card">
-          <div class="pick-card-title">
-            <img src="assets/images/icon_world.png" alt="" width="24" height="24"/>
-            <span>World mode</span>
-          </div>
-          <p class="pick-card-desc">A playful, illustrated 2D walk through coastal village houses, companion moments, and storybook chapters.</p>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
        READ MODE TOPBAR (clean sky-wash transparent header)
        ================================================================ -->
   <header class="site-header read-header">
     <nav class="lp-bar" aria-label="Main navigation">
-      <a href="#top" class="lp-logo brand-picker-btn" title="Back to mode picker">naveenkumar.dev</a>
+      <a href="#top" class="lp-logo brand-picker-btn" title="Back to top">naveenkumar.dev</a>
 
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu">
         <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -107,8 +79,9 @@
         <li><a href="#contact" class="nav-link" data-zone-idx="5">Contact</a></li>
         <li><a href="Naveen_Kumar_Resume_V27.pdf" class="nav-resume-link" download>Resume &#8599;</a></li>
         <li>
-          <button type="button" id="modeToggleBtn" class="plate plate-sm mode-toggle-btn" title="Switch to playable 2D World mode">
-            World mode
+          <button type="button" id="modeToggleBtn" class="plate plate-sm mode-toggle-btn world-cta-highlight" title="Switch to playable 2D World mode">
+            <img src="assets/images/icon_world.png" alt="" width="16" height="16"/>
+            <span>Play 2D World</span>
           </button>
         </li>
       </ul>
@@ -119,7 +92,7 @@
        WORLD MODE TOPBAR (in-game crisp white .plate bar + Day/Night)
        ================================================================ -->
   <header class="world-topbar" aria-label="Game World Controls">
-    <button type="button" id="worldBrandBtn" class="world-logo" title="Back to mode picker">naveenkumar.dev</button>
+    <button type="button" id="worldBrandBtn" class="world-logo" title="Back to Read mode">naveenkumar.dev</button>
 
     <div class="world-topbar-actions">
       <button type="button" id="worldToReadBtn" class="plate world-mode-switch">Read mode</button>
@@ -157,7 +130,10 @@
             <a href="#about" class="lp-btn">About Me</a>
             <a href="#projects" id="viewWorkBtn" class="lp-btn">View my Work</a>
             <a href="Naveen_Kumar_Resume_V27.pdf" class="lp-btn" download>Download Resume</a>
-            <button type="button" id="enterWorldFromHeroBtn" class="lp-btn">Play 2D World</button>
+            <button type="button" id="enterWorldFromHeroBtn" class="lp-btn world-cta-highlight">
+              <img src="assets/images/icon_world.png" alt="" width="18" height="18"/>
+              <span>Play 2D World</span>
+            </button>
           </div>
         </div>
 
@@ -757,7 +733,10 @@
       <div class="wrap lp-foot-grid">
         <div class="lp-foot-copy">
           <h2>Curious about the playable 2D version?</h2>
-          <button type="button" id="footerPlayWorldBtn" class="lp-btn">Explore the 2D trail.</button>
+          <button type="button" id="footerPlayWorldBtn" class="lp-btn world-cta-highlight">
+            <img src="assets/images/icon_world.png" alt="" width="18" height="18"/>
+            <span>Explore the 2D trail.</span>
+          </button>
         </div>
         <div class="lp-foot-scene" aria-hidden="true">
           <img src="assets/images/hero_duo.png" alt="Explorer and black cat companion in coastal trail footer" width="320" height="260"/>

@@ -54,8 +54,8 @@
   });
 
   const state = {
-    active: document.body.classList.contains('is-read-mode') || document.body.classList.contains('is-world-mode'),
-    isReadMode: document.body.classList.contains('is-read-mode'),
+    active: !document.body.classList.contains('is-picker-mode'),
+    isReadMode: document.body.classList.contains('is-read-mode') || !document.body.classList.contains('is-world-mode'),
     lastTs: 0,
     // Hero Petting
     heroInView: true,

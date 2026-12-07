@@ -10,9 +10,7 @@
   const html = document.documentElement;
   const body = document.body;
 
-  // Picker controls
-  const pickReadBtn = document.getElementById('pickReadBtn');
-  const pickWorldBtn = document.getElementById('pickWorldBtn');
+  // Mode controls & brand buttons
   const enterWorldFromHeroBtn = document.getElementById('enterWorldFromHeroBtn');
   const footerPlayWorldBtn = document.getElementById('footerPlayWorldBtn');
   const brandPickerBtn = document.querySelector('.brand-picker-btn');
@@ -171,9 +169,9 @@
     }
   }
 
-  function setPageMode(mode) {
+  function setPageMode(mode, opts = {}) {
     closeMobileMenu();
-    const target = mode === 'read' || mode === 'world' ? mode : 'picker';
+    const target = mode === 'world' ? 'world' : 'read';
     body.classList.remove('is-picker-mode', 'is-read-mode', 'is-world-mode');
     body.classList.add(`is-${target}-mode`);
     syncMobileWorldOrientation();
@@ -193,26 +191,20 @@
       if (worldWelcomeBubble && (snap.activeZoneIdx || 0) === 0 && snap.playerWorldX <= 460) {
         worldWelcomeBubble.hidden = false;
       }
-    } else if (target === 'read') {
-      if (worldWelcomeBubble) worldWelcomeBubble.hidden = true;
-      closeContactModal();
-      syncWorldZone3Tabs();
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      onReadScroll();
-      if (projectsCarousel) projectsCarousel.update();
-      if (gamesCarousel) gamesCarousel.update();
     } else {
       if (worldWelcomeBubble) worldWelcomeBubble.hidden = true;
       closeContactModal();
       syncWorldZone3Tabs();
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      if (progressBar) progressBar.style.width = '0%';
+      if (!opts.preserveScroll) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      onReadScroll();
+      if (projectsCarousel) projectsCarousel.update();
+      if (gamesCarousel) gamesCarousel.update();
     }
   }
 
-  // Picker & Switch bindings
-  if (pickReadBtn) pickReadBtn.addEventListener('click', () => setPageMode('read'));
-  if (pickWorldBtn) pickWorldBtn.addEventListener('click', () => setPageMode('world'));
+  // Mode Switch bindings (Read Mode <-> World Mode)
   if (modeToggleBtn) modeToggleBtn.addEventListener('click', () => setPageMode('world'));
   if (enterWorldFromHeroBtn) enterWorldFromHeroBtn.addEventListener('click', () => setPageMode('world'));
   if (footerPlayWorldBtn) footerPlayWorldBtn.addEventListener('click', () => setPageMode('world'));
@@ -220,11 +212,12 @@
   if (brandPickerBtn) {
     brandPickerBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      setPageMode('picker');
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
   if (worldBrandBtn) {
-    worldBrandBtn.addEventListener('click', () => setPageMode('picker'));
+    worldBrandBtn.addEventListener('click', () => setPageMode('read'));
   }
 
   // Day/Night Toggle inside World Mode
@@ -500,11 +493,11 @@
     });
   }
 
-  // Initialize from ?mode=read|world or default landing Mode Picker
+  // Initialize directly in Read mode (or World mode via ?mode=world)
   const urlMode = new URLSearchParams(window.location.search).get('mode');
-  if (urlMode === 'read' || urlMode === 'world') {
-    setPageMode(urlMode);
+  if (urlMode === 'world') {
+    setPageMode('world');
   } else {
-    setPageMode('picker');
+    setPageMode('read', { preserveScroll: Boolean(window.location.hash) });
   }
 })();

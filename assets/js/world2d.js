@@ -119,7 +119,7 @@
   }
 
   const state = {
-    mode: 'picker', // 'picker' | 'world' | 'read'
+    mode: 'read',   // 'read' | 'world'
     theme: 'day',   // 'day' | 'night'
     soundEnabled: true,
     width: window.innerWidth,
@@ -405,8 +405,10 @@
   }
 
   function setMode(mode) {
-    if (mode === 'world' || mode === 'read' || mode === 'picker') {
+    if (mode === 'world' || mode === 'read') {
       state.mode = mode;
+    } else if (mode === 'picker') {
+      state.mode = 'read';
     }
     updateDimensions();
     if (mode === 'world') {

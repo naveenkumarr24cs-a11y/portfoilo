@@ -189,6 +189,39 @@ textarea:focus-visible {
   box-shadow: 4px 4px 0 var(--bark);
 }
 
+/* Highlighted Play 2D World CTA inside Read Mode */
+.world-cta-highlight {
+  background: linear-gradient(135deg, #ffe074 0%, #f5b82e 100%);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px rgba(242, 183, 5, 0.36);
+  animation: worldCtaGlow 2.4s ease-in-out infinite;
+}
+
+.world-cta-highlight img {
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.world-cta-highlight:hover {
+  background: linear-gradient(135deg, #ffea96 0%, #f7c342 100%);
+  box-shadow: 5px 5px 0 var(--ink), 0 0 0 5px rgba(242, 183, 5, 0.48);
+}
+
+.world-cta-highlight:active {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@keyframes worldCtaGlow {
+  0%, 100% {
+    box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px rgba(242, 183, 5, 0.34);
+  }
+  50% {
+    box-shadow: 4px 4px 0 var(--ink), 0 0 0 6px rgba(242, 183, 5, 0.56);
+  }
+}
+
 .lp-btn.is-active {
   background: var(--ink);
   color: var(--paper);
@@ -1805,6 +1838,9 @@ body.is-world-mode #contact .contact-modal-wrap {
   .hero-clouds--front {
     animation: none;
   }
+  .world-cta-highlight {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -1975,9 +2011,11 @@ body.is-world-mode #contact .contact-modal-wrap {
   .lp-nav .mode-toggle-btn {
     width: 100%;
     border: none;
+    border-top: 2px solid var(--ink);
     box-shadow: none;
     justify-content: flex-start;
     padding: 11px 14px;
+    animation: none;
   }
 
   .mode-picker-screen {
